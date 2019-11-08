@@ -38,6 +38,8 @@ Keep in mind the following nomenclatures:
   - `|` for "OR"
   - `:Final` forces the patch to be applied lastly (in case multiple files edit the same node)
 
+_Note that HAS blocks currently do not support the usage of OR or |. Situations where a patch needs to apply to two seperate requirements will require two seperate patches._
+
 ### Examples and details
 
 Creating or editing using operators:
