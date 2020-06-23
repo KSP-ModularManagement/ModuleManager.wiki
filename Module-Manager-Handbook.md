@@ -226,6 +226,15 @@ This will look for all PART nodes, and filter for those who have a `category = U
 
 This will look for all PARTs that DON'T have any `TechRequired =` Key.
 
+```
+@PART[*]:HAS[#TechRequired]
+{
+    ...(stuff)
+}
+```
+
+This will look for all PARTs that DO have `TechRequired =` Key with any value
+
 ### Specific Configuration
 
 ```
