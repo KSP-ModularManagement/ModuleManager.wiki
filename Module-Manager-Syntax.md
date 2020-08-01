@@ -41,7 +41,7 @@ PART
 ### Selection
 (Soon)
 ### Patch order
-The BEFORE and AFTER (and FOR?) keywords can be used to control in what order your patch is applied. The value passed to BEFORE or AFTER is the name of the mod, defined as the name of the directory directly under GameData? This lets you patch patches or patch patches of patches, as deep as you'd like to go.
+The BEFORE, AFTER, and FOR keywords can be used to control in what order your patch is applied. See [this page](https://github.com/sarbian/ModuleManager/wiki/Patch-Ordering) for details.
 
 ### Example
 In `GameData/New_Horizons/.../SomePlanet.cfg`:
