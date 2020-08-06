@@ -6,7 +6,7 @@ KSP uses ConfigNodes extensively for all aspects of configuration. The main way 
 // This is a comment. Everything after // on a line is ignored by KSP. We'll
 // use comments to explain ConfigNodes.
 
-// This is a top level node. Note the name with curly brackets afterwards.
+// This is a top-level node. Note the name with curly brackets afterward.
 PART
 {
     // This is the name value. It's just a standard name/value pair, but any of these named 'name'
@@ -25,7 +25,7 @@ PART
 }
 
 // This is a patch. Note the prefix - this will be one of  '@' for edit, '+' or '$' for copy,
-// '-' or '!' for delete, '%' to edit-or-create. A patch takes some pre-existing top level node, and modifies it
+// '-' or '!' for delete, '%' to edit-or-create. A patch takes some pre-existing top-level node and modifies it
 @PART[myPart]
 {
     // Edit the value with name 'module'
@@ -36,12 +36,12 @@ PART
 }
 ```
 
-### Top level Node
+### Top-level Node
 (Soon)
 ### Selection
 (Soon)
 ### Patch order
-The BEFORE, AFTER, and FOR keywords can be used to control in what order your patch is applied. See [this page](https://github.com/sarbian/ModuleManager/wiki/Patch-Ordering) for details.
+The BEFORE, FOR, and AFTER keywords can be used to control in what order your patch is applied. See [this page](https://github.com/sarbian/ModuleManager/wiki/Patch-Ordering) for details.
 
 ### Example
 In `GameData/New_Horizons/.../SomePlanet.cfg`:
@@ -82,7 +82,7 @@ PART:NEEDS[RealFuels|ModularFuelSystem]
 ```
 
 So what this means is the part will only be defined if RealFuels OR ModularFuelSystem is present.
-There's two alternatives for the description field, based on what's present.
+There are two alternatives for the description field, based on what's present.
 
 This is handy if you're a mod developer and you want to create parts that vary a bit depending on what's installed.
 
@@ -91,11 +91,11 @@ The stuff within the needs section is based on either:
 * A subdirectory name under GameData. (Names with spaces can be used, just remove the spaces: `GameData/My Mod/` => `:NEEDS[MyMod]`
 * A FOR[Blah] defined would allow NEEDS[Blah]
 
-As this uses the assembly name (which is compiled into the DLL)  so you'd always get ModuleManager even if you rename the dll. It's usually going to be the same as the DLL name but it's not always. If you find the DLL in exporer, go to the properties right-click menu, and look in the Details tab the name is there under File Description.
+This uses the assembly name (which is compiled into the DLL)  so you'd always get ModuleManager even if you rename the dll. It's usually going to be the same as the DLL name but it's not always. If you find the DLL in explorer, go to the properties right-click menu, and look in the Details tab the name is there under File Description.
 
-You can use & for AND, | for OR and ! for NOT in the needs listing. To allow backwards compatibility , is treated as an alias for & (AND). If you combine several | and &, eg `NEEDS[Mod1|Mod2&!Mod3|Mod4]` this is treated as ( Mod1 OR Mod2 ) AND ( ( NOT Mod3 ) OR Mod4 ).  I won't be implementing brackets, it would make the parser far too complicated. There's always a way to represent what you want in this form, although it might need a few repeated terms, but I'm not sure I can truly see much of a use case for anything super complex.
+You can use `&` (ampersand) for AND, `|` (pipe) for OR and `!` (exclamation) for NOT in the needs listing. To maintain backward compatibility `,` (comma) is treated as an alias for `&` (AND). If you combine several `|` and `&`, eg `NEEDS[Mod1|Mod2&!Mod3|Mod4]` this is treated as ( Mod1 OR Mod2 ) AND ( ( NOT Mod3 ) OR Mod4 ).  I won't be implementing brackets, it would make the parser far too complicated. There's always a way to represent what you want in this form, although it might need a few repeated terms, I'm not sure I can truly see much of a use case for anything super complex.
 
-In the below stuff, I've not put in the NEEDS section for clarity, however you can use it wherever you like.
+In the below stuff, I've not put in the NEEDS section for clarity, however, you can use it wherever you like.
 
 
 ## Operators available in patches - and their ordering
@@ -107,28 +107,31 @@ The general form of a patch for values is
 So breaking this down
 
 - `<Op>` One of
- - nothing for [insert](#insert)
- - `@` for [edit](#edit----)
- - `+` or `$` for [copy](#copy----or-)
- - `-` or `!` for [delete](#delete----or--)
- - `%` for [edit-or-create](#edit-or-create---).
+  - nothing for [insert](#insert)
+  - `@` for [edit](#edit----)
+  - `+` or `$` for [copy](#copy----or-)
+  - `-` or `!` for [delete](#delete----or--)
+  - `%` for [edit-or-create](#edit-or-create---).
+
 - `<Name-With-Wildcards>` :  The name of the value you'll be messing with. Wildcards are not always available for every Op. Wildcards include `?` for any character, and `*` for any number of chars. Note that ''only alphanumeric chars'' are allowed in value names for patches. If you have spaces or any other char, use a `?` to match it.
-- `(,<index>)?` : Optional index. Again, not available with every option. Not that these indexes are ''with respect to all name matches'' not the total index in the node. I will support negative indexes for running backwards through the list soon. Also `*` is not yet supported.
+
+- `(,<index>)?` : Optional index. Again, not available with every option. Not that these indexes are ''with respect to all name matches'' not the total index in the node. I will support negative indexes for running back through the list soon. Also `*` is not yet supported.
 
 The general form for nodes is:
 
 `<Op><NodeType>([<NodeNameWithWildcards>])?(:HAS[<has block>])?(,<index-or-*>)?`
 
 - `<Op>` : Operator, as above
-- `<NodeType>` : typically MODULE or something like it. Wildcards not allowed (I can't imagine you'd need them)
-- `([<NodeNameWithWildcards>])?` : This is a wildcard match for the `name = <name>` value within the node. Optional.  This is equivalent to `:HAS[#name[<NodeNameWithWildcards>]]`, which means it will exclude any nodes which do not have names (there aren't many, but they do exist).  This means that `FOOBAR[*]` will not select all nodes of type FOOBAR, but all nodes of type FOOBAR *which have a defined "name" field.*  (If you want to select all FOOBAR nodes, use `FOOBAR,*`.)
-- `(:HAS[<has block>])?` : Optional has block. You can't (currently) use indexes with HAS. This has been described previously. If this is present then all matches will be matched, there's no indexing available currently.
-- `(,<index-or-*>)?` : Index to select particular match zero based. 0 is the first node, -1 is last node. Values 'off the end' will match the end, so large positive matches the end and large negative matches the beginning. Again this matches ''against everything the wildcard selects in order''. `*` here will match everything.
+- `<NodeType>`: typically MODULE or something like it. Wildcards not allowed (I can't imagine you'd need them)
+- `([<NodeNameWithWildcards>])?` : This is a wildcard match for the `name = <name>` value within the node. Optional.
+  - This is equivalent to `:HAS[#name[<NodeNameWithWildcards>]]`, which means it will exclude any nodes which do not have names (there aren't many, but they do exist). This means that `FOOBAR[*]` will not select all nodes of type FOOBAR, but all nodes of type FOOBAR *which have a defined "name" field.* (If you want to select all FOOBAR nodes, use `FOOBAR,*`.)
+- `(:HAS[<has block>])?` : Optional <has block>. You can't (currently) use indexes with HAS. This has been described previously. If this is present then all matches will be matched, there's no indexing available currently.
+- `(,<index-or-*>)?` : Index to select particular match zero-based. 0 is the first node, -1 is the last node. Values "off the end" will match the end, so large positive matches the end, and large negative matches the beginning. Again this matches ''against everything the wildcard selects in order''. `*` here will match everything.
 
 
 ### Insert
 
-Insert is the default operator - it's what you get if you don't specify anything. You can now specify the index at which you'd like to insert your bit of config, otherwise it defaults to the end of the list
+Insert is the default operator - it's what you get if you don't specify anything. You can now specify the index at which you'd like to insert your bit of config, otherwise, it defaults to the end of the list
 
 Example:
 
@@ -147,7 +150,7 @@ Example:
 
 This will add an extra value called node_stack_atend at the end of the list, another value node_stack_atstart at the start, and insert a new module first in the list. 
 
-Obviously wildcards, * indexes, and other stuff isn't available. Just the value or node name. If you do put in a wildcard it will end up in the output verbatim.
+Obviously wildcards, * indexes, and other stuff aren't available. Just the value or node name. If you do put in a wildcard it will end up in the output verbatim.
 
 ### Edit  - @
 
@@ -172,7 +175,7 @@ Example
 }
 ```
 
-For values you additionally have the option of a replacement based on the existing node value, including standard arithmetic operators plus regular expressions for strings. Note: ''if no index is specified, only the first match will be edited''. Once ,* is implemented, then this behaviour should really change to all matches by default, so maybe would be a good idea for patch maintainers to move to using ,0 explicitly.
+For values, you additionally have the option of a replacement based on the existing node value, including standard arithmetic operators plus regular expressions for strings. Note: ''if no index is specified, only the first match will be edited''. Once `,*` is implemented, then this behaviour should really change to all matches by default, so maybe would be a good idea for patch maintainers to move to use `,0` explicitly.
 
 Example:
 
@@ -191,19 +194,34 @@ Example:
 }
 ```
 
-When using regexp replacements, the first character in the list is used as the separator. You can use whatever you like, but : is often a good choice. Obviously ensure that this isn't present in the regexp expression.
+When using regexp replacements, the first character in the list is used as the separator. You can use whatever you like, but `:` is often a good choice. Obviously ensure that this isn't present in the regexp expression.
 
-Please note that regex generation is often tricky and requires some experimentation to get right. It is assumed that if you want to use this feature you're well versed with how regexps work, including the various variants. Please refer to the .net [documentaton](http://msdn.microsoft.com/en-us/library/az24scfc(v=vs.110).aspx) and/or copious other documentation available on the Internet. I won't support questions about 'how do I do a regex to do xxx' on the list, you'll have to figure it out or look for help elsewhere.
+Please note that regex generation is often tricky and requires some experimentation to get right. It is assumed that if you want to use this feature you're well versed with how regexes work, including the various variants. Please refer to the .net [documentaton](http://msdn.microsoft.com/en-us/library/az24scfc(v=vs.110).aspx) and/or copious other documentation available on the Internet. I won't support questions about 'how do I do a regex to do xxx' on the list, you'll have to figure it out or look for help elsewhere.
 
-Here's some useful regexps:
+Here are some useful regexes:
 
 * `:$: Some Extra Stuff:` `$` matches the end of the string, so this is an easy way to add suffixes
 * `:^: Preamble :` Similar to above. `^` matches the start of a string
 * `:^.*$: Preamble $0 Some extra stuff:`   Combining the above. `^.*$` matches the entire input, and `$0` will stick it in in the output.
 
+### Copy - + or $
+
+Copy behaves identically to Edit, however rather than editing the node or value it copies it. It will always put the copy at the end of the list.
+
+Note that for parts, you must always give a new name or it's a bit pointless:
+
+```
++PART[myPartName]
+{
+    @name = myNewPartCopy
+}
+```
+
+This copies the entirety of the PART{} node.
+
 ### Delete - ! or -
 
-Delete a node or value. The order of everything afterwards will obviously drop back one step.
+Delete a node or value. The order of everything afterward will obviously drop back one step.
 
 For nodes, all options are available to select the node, including indexes, * index, HAS, and wildcards in the name. If there are multiple matches and the index is not supplied, this will default to again to all nodes.
 
@@ -236,27 +254,13 @@ Example:
 
 Note that you still need to use { and } for nodes, and a dummy value for values. If you don't do this then KSP will evaluate the key or node as invalid and eat it before Module Manager gets a chance to evaluate it.
 
-
-### Copy - + or $
-
-Copy behaves identically to Edit, however rather than editing the node or value it copies it. It will always put the copy at the end of the list.
-
-Note that for parts, you must always give a new name or it's a bit pointless:
-
-```
-+PART[myPartName]
-{
-    @name = myNewPartCopy
-}
-```
-
 ### Edit-or-Create - %
 
-This will edit the value it it exists, otherwise it will create a new value as though this was an insert.
+This will edit the value it exists, otherwise, it will create new value as though this was an insert.
 
-For existing nodes this will be identical to edit if the node exists, otherwise it will create an empty node, named as per the node name, and run it through the patch. Obviously because of the insert part, wildcards aren't allowed because the result wouldn't make sense. *this is not flagged as an error in the current build for nodes*;
+For existing nodes this will be identical to edit if the node exists, otherwise, it will create an empty node, named as per the node name, and run it through the patch. Obviously, because of the insert part, wildcards aren't allowed because the result wouldn't make sense. *this is not flagged as an error in the current build for nodes*;
 
-For values this is identical to doing a delete and then an insert. Wildcards and indexes are not supported. The delete will delete all matches. This command has quite limited functionality, but it's there.
+For values, this is identical to doing a delete and then an insert. Wildcards and indexes are not supported. The delete will delete all matches. This command has quite limited functionality, but it's there.
 
 ## Test cases / examples
 
