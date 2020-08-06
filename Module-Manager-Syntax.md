@@ -206,18 +206,26 @@ Here are some useful regexes:
 
 ### Copy - + or $
 
-Copy behaves identically to Edit, however rather than editing the node or value it copies it. It will always put the copy at the end of the list.
+Copy behaves identically to Edit, however rather than editing the node or value, it creates a full copy of it. It will always put the copy at the end of the list.
 
-Note that for parts, you must always give a new name or it's a bit pointless:
+Note that for parts, you must always give the part a new name or it's a bit pointless.
+
+Example:
 
 ```
 +PART[myPartName]
 {
     @name = myNewPartCopy
+
+    @MODULE[ModuleEnginesFX]
+    {
+        // Doubles the thrust of the copied engine.
+        @maxThrust *= 2
+    }
 }
 ```
 
-This copies the entirety of the PART{} node.
+The above would give us a copy of myPartName (presumably an engine in this case,) with a new name and double the thrust. All other properties, such as AtmosphereCurves (Isp) and descriptions would remain the same as the original part.
 
 ### Delete - ! or -
 
