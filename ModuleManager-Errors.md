@@ -95,4 +95,14 @@ Look for multiple instances of a :SPECIFIER following one another:
 
 ### `unrecognized tag: <...> on:`
 
-WIP
+This error tells you the patch in question has a random ASCII character set at the end of the config line which is mucking up the works. Not all text editors are created (or configured) alike; as such, they may not reveal the presence of said invisible interlopers when viewed.
+
+When revealed, look for characters like this:
+
+`ï»¿`
+
+You have two options to deal with this: 
+1. download a text editor that will reveal these invisible interlopers (example: VIM), or
+1. delete the entire offending line and manually duplicate it yourself.
+
+Edit. Save. Profit.
