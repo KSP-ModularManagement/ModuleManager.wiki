@@ -12,14 +12,14 @@ You can control how module manager applies patches through these five directives
 
 Patches are applied in the following order:
 1. Nodes with no operator ('insert') are loaded by the KSP GameDatabase first.
-2. Patches for _modname_ values in NEEDS, BEFORE, AFTER, LAST that don't exist are removed.
+2. Patches for _modname_ values in NEEDS, BEFORE, AFTER that don't exist are removed.
 3. All patches with :FIRST are applied.
 4. All patches without an ordering directive (:FIRST, :BEFORE, :FOR, :AFTER, :LAST, :FINAL) are applied.
 5. For each item in the Unicode-sorted list of _modname_ values:
     * All patches with :BEFORE are applied
     * All patches with :FOR are applied
     * All patches with :AFTER are applied
-6. All patches with :LAST are applied
+6. All patches with :LAST are applied in order
 7. All patches with :FINAL are applied
 
 ## Nodes with no operator
