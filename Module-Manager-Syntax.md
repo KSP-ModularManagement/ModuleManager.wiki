@@ -172,6 +172,8 @@ Example
 	@MODULE[*2],5 { ... }
 	// edit by wildcard and index - edit the last module with three letter name starting with c
 	@MODULE[c??],-1 { ... }
+        // edit with wildcard - will edit all nodes matching the node type. Use carefully!
+        @MODULE,* { ... }
 }
 ```
 
