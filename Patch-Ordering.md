@@ -8,6 +8,7 @@ You can control how module manager applies patches through these five directives
 * :BEFORE[_modname_]
 * :FOR[_modname_]
 * :AFTER[_modname_]
+* :LAST[_modname_]
 * :FINAL 
 
 Patches are applied in the following order:
@@ -81,7 +82,8 @@ This part copy will never happen because the part was deleted in the FIRST pass.
 These directives cause patches with them specified to be loaded during the pass for the specific mod _modname_.
 Patches are applied by going through each _modname_ in alphabetical order, and applying all BEFORE, all FOR, then all AFTER patches, within the _modname_. Within a specific patch group, patches will be applied in alphabetical order by folder / subfolder / filename.
 
-It is not recommended to use the FOR directive to refer to other mods than the one you are writing.
+### It is not recommended to use the :FOR directive to refer to other mods than the one you are writing.
+Other directive (:BEFORE[_modname_], :FOR[_modname_], :AFTER[_modname_], :LAST[_modname_]) does not register the _modname_ as the :FOR does. 
 
 Example:
 
