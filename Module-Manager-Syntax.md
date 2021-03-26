@@ -272,6 +272,11 @@ For existing nodes this will be identical to edit if the node exists, otherwise,
 
 For values, this is identical to doing a delete and then an insert. Wildcards and indexes are not supported. The delete will delete all matches. This command has quite limited functionality, but it's there.
 
+### Create - &
+
+This will create a new value if and only if one does not already exists. Useful to provide a default value if nothing else provides a "real" one.
+
+
 ## Test cases / examples
 
 Some automated test cases for this build [are here](https://github.com/sarbian/ModuleManager/tree/master/Tests). These also double as good examples of how it works.
