@@ -276,6 +276,29 @@ For values, this is identical to doing a delete and then an insert. Wildcards an
 
 This will create a new value if and only if one does not already exists. Useful to provide a default value if nothing else provides a "real" one.
 
+### Rename Node - |
+
+This operator renames the node containing the key. The name of the key itself can be any value and does not matter.
+
+It cannot be used on top-level nodes.
+
+Example:
+
+```
+@EXAMPLE
+{
+    |_ = RENAMED
+}
+```
+
+produces
+
+```
+RENAMED
+{
+    // Contents omitted.
+}
+```
 
 ## Test cases / examples
 
