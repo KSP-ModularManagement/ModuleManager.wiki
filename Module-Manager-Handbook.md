@@ -286,6 +286,27 @@ This goes for all PART thats have `ModuleEngines` containing `XenonGas`, and `El
 
 All PARTs without ElectricCharge as a resource but with any other.
 
+
+## Arrays
+Take 7th number in an array, separated by `,`, and set it to 4
+```
+// node_stack_top = 0.0, .9, 0.0, 0.0, 1.0, 0.0, 2
+@node_stack_top[6] = 4
+```
+
+Take second numbers in an array, separated by ` `, in all key keys, and multiply by 2
+```
+@TemperatureModifier
+{
+	//key = 0 150000      
+	//key = 750 75000    
+	@key[1, ],* *= 2
+}
+```
+
+
+
+
 ## Some useful examples
 
 ```
