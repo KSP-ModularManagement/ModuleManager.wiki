@@ -300,7 +300,7 @@ Take second numbers in an array, separated by ` `, in all key keys, and multiply
 {
 	//key = 0 150000      
 	//key = 750 75000    
-	@key[1, ],* *= 2
+	@key,*[1, ] *= 2
 }
 ```
 
