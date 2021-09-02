@@ -163,7 +163,9 @@ Example
 @MMTEST[nodeEdit]
 {
 	// edit by name, will select the first one if multiple nodes with same name
-	@MODULE[module2]	{ ... }
+	@MODULE[module2] { ... }
+	// edit by wildcard, will select the first module with name ending with 2.
+	@MODULE[*2] { ... }
 	// edit by index - will edit the second module (0 based indexing )
 	@MODULE,1 { ... }
 	// edit by name and index - will edit the second module with name=module2
@@ -172,8 +174,10 @@ Example
 	@MODULE[*2],5 { ... }
 	// edit by wildcard and index - edit the last module with three letter name starting with c
 	@MODULE[c??],-1 { ... }
-        // edit with wildcard - will edit all modules under the part. Use carefully!
+        // edit with wildcarded index - will edit all modules under the part. Use carefully!
         @MODULE,* { ... }
+        // edit with wildcard and wildcarded index - will edit all modules with name ending with 2.
+        @MODULE[*2],* { ... }
 }
 ```
 
