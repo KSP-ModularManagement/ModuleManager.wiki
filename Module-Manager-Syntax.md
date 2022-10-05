@@ -284,7 +284,7 @@ This will create a new value if and only if one does not already exists. Useful 
 
 This operator renames the node containing the key. The name of the key itself can be any value and does not matter.
 
-It cannot be used on top-level nodes.
+It cannot be used on top-level nodes
 
 Example:
 
@@ -303,6 +303,26 @@ RENAMED
     // Contents omitted.
 }
 ```
+
+### Copy Node - #
+
+It's possible to copy a node located elsewhere into the current location:
+```
+EXAMPLE { NESTED { TARGET { foo = bar } } }
+@EXAMPLE
+{
+    #/NESTED/TARGET {}
+}
+```
+produces
+```
+EXAMPLE
+{
+    NESTED { TARGET { foo = bar } }
+    TARGET { foo = bar }
+}
+```
+
 
 ## Test cases / examples
 
