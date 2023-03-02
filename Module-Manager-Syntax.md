@@ -304,7 +304,7 @@ RENAMED
 }
 ```
 
-### Copy Node - #
+### Copy Node - \#
 
 It's possible to copy a node located elsewhere into the current location:
 ```
