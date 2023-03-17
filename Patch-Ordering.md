@@ -3,7 +3,7 @@
 There are many cases when you want to apply patches from the same mod, different mods, or different files, but in a specific order. This can be challenging without a clear understanding of exactly how module manager applies patches. This document attempts to clear up the misunderstandings so mod-makers and patch-makers can write robust patches for their mods.
 
 ## Overview
-You can control how module manager applies patches through these five directives, that are applied at the top-level node. Only **ONE** of these directives can be applied to a specific top-level patch.
+You can control how module manager applies patches through these six directives, that are applied at the top-level node. Only **ONE** of these directives can be applied to a specific top-level patch.
 * :FIRST
 * :BEFORE[_modname_]
 * :FOR[_modname_]
