@@ -6,15 +6,23 @@ Advanced (but, admittedly, not always straightforward) mechanisms can help you t
 
 ## A Crash Test Course
 
-wip
+A beginner's handbook to write MM Patches. Introduce you into your very first MM patch in a simple and straightforward way (i.e., no MM shenanigans yet).
+
+Check the [Index](CrashTestCourse.Home) for this content.
 
 ## User's Manual
 
 wip
 
+Check the [Index](UsersManual.Home) for this content.
+
+
 ## Reference Manual
 
 wip
+
+Check the [Index](ReferenceManual.Home) for this content.
+
 
 ## Upstream's content
 
