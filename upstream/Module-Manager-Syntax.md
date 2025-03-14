@@ -108,10 +108,11 @@ So breaking this down
 
 - `<Op>` One of
   - nothing for [insert](#insert)
-  - `@` for [edit](#edit----)
+  - `@` for [edit](#edit---)
   - `+` or `$` for [copy](#copy----or-)
   - `-` or `!` for [delete](#delete----or--)
   - `%` for [edit-or-create](#edit-or-create---).
+  - `&` for [conditional-create](#conditional-create---).
 
 - `<Name-With-Wildcards>` :  The name of the value you'll be messing with. Wildcards are not always available for every Op. Wildcards include `?` for any character, and `*` for any number of chars. Note that ''only alphanumeric chars'' are allowed in value names for patches. If you have spaces or any other char, use a `?` to match it.
 
@@ -152,7 +153,7 @@ This will add an extra value called node_stack_atend at the end of the list, ano
 
 Obviously wildcards, * indexes, and other stuff aren't available. Just the value or node name. If you do put in a wildcard it will end up in the output verbatim.
 
-### Edit  - @
+### Edit - `@`
 
 Edits the node or value in place. The order *will not change* (new since 2.0.9 ish). 
 
@@ -210,7 +211,7 @@ Here are some useful regexes:
 * `:^: Preamble :` Similar to above. `^` matches the start of a string
 * `:^.*$: Preamble $0 Some extra stuff:`   Combining the above. `^.*$` matches the entire input, and `$0` will stick it in in the output.
 
-### Copy - + or $
+### Copy - `+` or `$`
 
 Copy behaves identically to Edit, however rather than editing the node or value, it creates a full copy of it. It will always put the copy at the end of the list.
 
@@ -233,7 +234,7 @@ Example:
 
 The above would give us a copy of myPartName (presumably an engine in this case,) with a new name and double the thrust. All other properties, such as AtmosphereCurves (Isp) and descriptions would remain the same as the original part.
 
-### Delete - ! or -
+### Delete - `!` or `-`
 
 Delete a node or value. The order of everything afterward will obviously drop back one step.
 
@@ -268,7 +269,7 @@ Example:
 
 Note that you still need to use { and } for nodes, and a dummy value for values. If you don't do this then KSP will evaluate the key or node as invalid and eat it before Module Manager gets a chance to evaluate it.
 
-### Edit-or-Create - %
+### Edit-or-Create - `%`
 
 This will edit the value it exists, otherwise, it will create new value as though this was an insert.
 
@@ -276,11 +277,11 @@ For existing nodes this will be identical to edit if the node exists, otherwise,
 
 For values, this is identical to doing a delete and then an insert. Wildcards and indexes are not supported. The delete will delete all matches. This command has quite limited functionality, but it's there.
 
-### Create - &
+### Conditional Create - `&`
 
 This will create a new value if and only if one does not already exists. Useful to provide a default value if nothing else provides a "real" one.
 
-### Rename Node - |
+### Rename Node - `|`
 
 This operator renames the node containing the key. The name of the key itself can be any value and does not matter.
 
@@ -304,7 +305,7 @@ RENAMED
 }
 ```
 
-### Copy Node - \#
+### Copy Node - `#`
 
 It's possible to copy a node located elsewhere into the current location:
 ```
