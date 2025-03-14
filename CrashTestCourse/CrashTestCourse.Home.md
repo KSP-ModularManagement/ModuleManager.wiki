@@ -1,3 +1,5 @@
-# Module Manager :: A Crash Test Course :: Index
+# Module Manager :: A Crash Test Course
+
+## Index
 
 WiP

@@ -1,3 +1,5 @@
-# Module Manager :: Reference Manual :: Index
+# Module Manager :: Reference Manual
+
+## Index
 
 WiP
