@@ -12,17 +12,18 @@ You can control how module manager applies patches through these six directives,
 * :FINAL 
 
 Patches are applied in the following order:
+
 1. Nodes with no operator ('insert') are loaded by the KSP GameDatabase first.
-2. Every _modname_ declared on :FOR are harvested, no matter what the `:NEEDS` says.
+2. All tags ("_modname_") declared on `:FOR` are harvested, ignoring the `:NEEDS`.
 3. Patches for _modname_ values in NEEDS, BEFORE, AFTER that don't exist are removed.
-4. All patches with :FIRST are applied.
-5. All patches without an ordering directive (:FIRST, :BEFORE, :FOR, :AFTER, :LAST, :FINAL) are applied.
+4. All patches with `:FIRST` are applied.
+5. All patches without an ordering directive (`:FIRST`, `:BEFORE`, `:FOR`, `:AFTER`, `:LAST`, `:FINAL`) are applied.
 6. For each item in the Unicode-sorted list of _modname_ values:
-    * All patches with :BEFORE are applied
-    * All patches with :FOR are applied
-    * All patches with :AFTER are applied
-7. All patches with :LAST are applied in order
-8. All patches with :FINAL are applied
+    * All patches with `:BEFORE` are applied
+    * All patches with `:FOR` are applied
+    * All patches with `:AFTER` are applied
+7. All patches with `:LAST` are applied in order
+8. All patches with `:FINAL` are applied
 
 ## Nodes with no operator
 At the top-level node, INSERT operations take place prior to module manager being run. So a new node is created before any patches ever execute. 
