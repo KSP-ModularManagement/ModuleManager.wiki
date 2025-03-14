@@ -1,1 +1,1 @@
-© 2018-2024 Lisias - Licensed under [GFDL 1.3](./LICENSE.GFDL-1.3)
+© 2018-2025 Lisias - Licensed under [GFDL 1.3](./LICENSE.GFDL-1.3)
