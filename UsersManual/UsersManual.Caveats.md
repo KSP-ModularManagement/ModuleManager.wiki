@@ -36,7 +36,7 @@ Multiple `:NEEDS[]` **are not** evaluated separately. In truth, only the first o
 So, the following patch:
 
 ```
-@PART[*]:NEEDS[Squad]::NEEDS[SquadExpansion]
+@PART[*]:NEEDS[Squad]:NEEDS[SquadExpansion]
 {
 	@title = I was applied when "Squad" exists, no matter "SquadExpansion" exists or not!
 }
